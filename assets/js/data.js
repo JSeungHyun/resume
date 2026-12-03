@@ -1,11 +1,11 @@
 // 이력서 내용은 이 파일 하나에만 둔다. 문구는 PDF 이력서 원문 그대로 — 화면용으로 새 문장을 만들지 않는다.
 // 화면은 assets/js/main.js가 이 데이터를 읽어 그린다.
-// 전화번호는 공개 페이지에 넣지 않았다 (PDF 제출용에만).
+// 고친 뒤에는 `bash tools/build.sh`로 resume.pdf를 다시 만든다.
+// 전화번호는 공개 페이지에 넣지 않았다.
 window.RESUME = {
   name: "정승현",
   role: "백엔드 개발자",
   headline: "실행계획으로 성능을 바꾸는 3년차 자바 백엔드 개발자",
-  // PDF의 줄바꿈 단위 그대로
   intro: [
     "좋아졌다는 감이 아니라 측정으로 확인하며 일합니다. 실행계획을 분석해 12.5초 조회를 0.04초로 줄였고, 개선 근거를 문서로 만들어 운영 반영까지 이끌었습니다.",
     "기술 도입 역시 혼자 결정하지 않고 사전 검증한 결과를 팀과 논의해 채택합니다."
@@ -16,6 +16,7 @@ window.RESUME = {
     { label: "Blog", value: "https://velog.io/@seung0_o/", href: "https://velog.io/@seung0_o/" }
   ],
 
+  // Core Competencies
   competencies: [
     {
       title: "실행계획 기반의 데이터베이스 튜닝",
@@ -31,12 +32,14 @@ window.RESUME = {
     }
   ],
 
+  // Tech Stack
   stack: [
     { cat: "언어·프레임워크", items: ["Java 11/17/21", "Spring Boot", "Spring MVC", "MyBatis", "JPA/Hibernate", "QueryDSL"] },
     { cat: "DB·인프라", items: ["Oracle", "PostgreSQL", "Redis", "Docker", "Nginx", "Jenkins", "Git", "AWS(EC2/S3)"] },
     { cat: "AI·기타", items: ["Python/FastAPI", "LangChain", "Azure OpenAI", "Node.js", "React/Next.js", "Claude Code (AI 보조 개발)"] }
   ],
 
+  // Work Experience
   company: {
     name: "위버로프트(주)",
     title: "백엔드 개발자 (대리)",
@@ -44,14 +47,12 @@ window.RESUME = {
     desc: "아모레퍼시픽 사내 시스템을 중심으로 여러 백엔드 시스템을 병행 개발·운영했습니다(고객사 상주). 한 고객사의 다수 시스템을 깊게 맡아 도메인 이해를 쌓아 왔습니다."
   },
 
-  // ★ 대표 프로젝트
-  // start/end는 간트 차트 막대 위치용 숫자(연도 + 월/12)일 뿐, 화면 문구로 쓰지 않는다.
+  // ★ 대표 프로젝트 — items 한 항목이 번호 붙은 성과 하나
   featured: [
     {
       name: "아모레퍼시픽 내부통제시스템",
       period: "2025.09 ~ 진행 중",
       summary: "해외법인 포함 전 임직원 대상 내부통제·소명 관리",
-      start: 2025.67, end: null,
       role: "Java 백엔드 담당 및 다국어 고도화",
       stack: ["Java", "Spring", "MyBatis", "Oracle"],
       items: [
@@ -76,7 +77,6 @@ window.RESUME = {
       name: "아모레퍼시픽 예산관리시스템",
       period: "2024.12 ~ 2026.07",
       summary: "전사 예산 배정·계약·결재 통합 관리 서비스",
-      start: 2024.92, end: 2026.5,
       role: "Java 백엔드 개발 및 운영",
       stack: ["Java 17", "Spring Boot", "MyBatis", "PostgreSQL", "Jenkins", "JSP"],
       items: [
@@ -110,7 +110,6 @@ window.RESUME = {
       name: "아모레퍼시픽 AI HUB",
       period: "2025.07 ~ 2026.08",
       summary: "사내 AI 프롬프트 허브 & 콘텐츠 생성 시스템",
-      start: 2025.5, end: 2026.58,
       role: "Java 백엔드 개발 및 운영, LLM 연동",
       stack: ["Java 21", "Spring Boot", "JPA", "QueryDSL", "PostgreSQL", "Python/FastAPI", "LangChain", "Azure OpenAI", "Redis", "React"],
       items: [
@@ -142,7 +141,6 @@ window.RESUME = {
       name: "아모레퍼시픽 조직평가시스템(APMS) 운영",
       period: "2026.03 ~ 진행 중",
       summary: "조직 평가·목표 수립 시스템",
-      start: 2026.17, end: null,
       stack: ["Spring", "PostgreSQL", "MyBatis", "SAP 연동"],
       details: [
         "전임자 퇴사로 인수인계와 문서가 충분치 않아 시스템 파악이 어려운 상태에서, 직접 만든 harness-kit의 Graph로 Git 이력과 업무 맥락을 요구사항–코드에 연결해 배경지식을 빠르게 복원하고 공백 없이 운영 인수",
@@ -153,8 +151,7 @@ window.RESUME = {
       name: "서울대학교병원 아이아파 개발·운영",
       period: "2023.09 ~ 2024.09 · 2026.06 ~ 진행 중 (재합류 후 운영 담당)",
       summary: "소아 응급 선별 서비스",
-      start: 2023.67, end: 2024.67, start2: 2026.42,
-      link: { label: "https://www.i-apa.net", href: "https://www.i-apa.net" },
+      link: "https://www.i-apa.net",
       stack: ["Java 11", "Spring", "Oracle", "전자정부프레임워크", "Jeus8", "Docker", "Nginx"],
       details: [
         "위경도 좌표 기반 반경 3km 의료기관 검색 쿼리 작성(카카오 API로 시/군구 동적 반영), 병·의원/약국 공공 데이터 약 10만 건을 서비스 스키마에 맞게 정제·적재, 다국어 처리 표준화",
@@ -165,7 +162,6 @@ window.RESUME = {
       name: "영풍문고 네이버페이 연동",
       period: "2024.08 ~ 2024.12",
       summary: "주문·정산 통합 배치 파이프라인",
-      start: 2024.58, end: 2024.92,
       stack: ["Java 17", "Spring Boot", "Oracle", "Jenkins"],
       details: [
         "담당자 공백의 미구현 배치를 인수인계받아 주문 수집 → 결제 검증 → 배송 업데이트 → 클레임 처리로 이어지는 Jenkins Chaining 구조로 완성, 네이버페이 취소/교환/반품 정보를 주기적으로 동기화해 취소 건의 오출고 방지",
@@ -175,7 +171,6 @@ window.RESUME = {
     {
       name: "크래프톤 견적 사이트",
       period: "2026.04 ~ 2026.05",
-      start: 2026.25, end: 2026.42,
       stack: ["Next.js"],
       details: [
         "견적 의뢰·요금 산정·관리자 상태 관리·이메일 회신 기능을 설계부터 CRUD까지 단독 구현"
@@ -183,6 +178,7 @@ window.RESUME = {
     }
   ],
 
+  // Side Projects — 제목은 "name — tagline"으로 그려진다
   side: [
     {
       name: "harness-kit",
@@ -207,7 +203,7 @@ window.RESUME = {
     }
   ],
 
-  // Education & Certifications — PDF 한 줄 그대로 (name은 굵게)
+  // Education & Certifications — 한 줄씩, name은 굵게
   education: [
     { name: "수원대학교", text: "소프트웨어학과 학사 (2017.03 ~ 2023.08, 학점 4.22 / 4.5)" },
     { name: "코드스테이츠", text: "Back-end 부트캠프 수료 (2022.12 ~ 2023.06)" },
