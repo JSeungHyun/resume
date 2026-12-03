@@ -27,9 +27,10 @@ resume/
 
 `assets/js/data.js`만 고치면 됩니다.
 
-- 대표 프로젝트의 성과 하나 = `featured[].items[]` 한 항목 → 화면에서 케이스 카드 1장
-  - `problem` → PROBLEM, `details` → ACTION, `result` → RESULT
+- **문구는 PDF 이력서 원문 그대로** 넣습니다. 화면용으로 새 문장을 만들지 않습니다.
+- 대표 프로젝트의 성과 하나 = `featured[].items[]` 한 항목 → 화면에서 펼침 카드 1장
 - 그 외 프로젝트 = `others[]`, 개인 프로젝트 = `side[]`
+- `start`/`end`는 간트 차트 막대 위치용 숫자입니다 (연도 + 월/12).
 - 전화번호는 공개 페이지에 넣지 않습니다.
 
 ## 로컬 미리보기

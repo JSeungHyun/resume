@@ -1,101 +1,137 @@
 // 화면 렌더링. 내용은 assets/js/data.js만 고치면 된다.
+// 원칙: 화면에 보이는 이력서 문구는 전부 data.js에서 온다. 여기서는 PDF에 있던 제목·라벨만 쓴다.
 (function () {
   const R = window.RESUME;
-  const stackLine = a => a.map(s => `<b>${h(s)}</b>`).join(" / ");
-  const shortName = n => n.replace("아모레퍼시픽 ", "");
-  const cases = R.featured.flatMap(p => p.items.map(it => ({ ...it, proj: p })));
 
-  // 실행계획 Before/After — 쿼리는 구조를 보여주는 예시, 수치는 실측값
-  const terminal = `
-<div class="term" aria-label="실행계획 Before / After 예시">
-  <div class="bar"><i></i><i></i><i></i><span>sqlplus — 내부통제시스템 / 현황 페이지 (약 100만 건)</span></div>
-<pre><span class="c">-- BEFORE : 인덱스 컬럼을 함수로 가공 → Full Scan</span>
-<span class="k">SELECT</span> ... <span class="k">WHERE</span> <span class="bad">f(idx_col)</span> = :val
-<span class="c">| Id | Operation            | Logical Reads |  Elapsed |</span>
-<span class="c">|  0 |</span> SELECT STATEMENT     <span class="c">|               |          |</span>
-<span class="c">|  1 |</span>  <span class="bad">TABLE ACCESS FULL</span>   <span class="c">|</span>   <span class="bad">1,500,000</span>   <span class="c">|</span>  <span class="bad">12.50 s</span> <span class="c">|</span>
+  // ---------- 간트 차트 범위 ----------
+  const T0 = 2023.5, T1 = 2027.0;
+  const now = new Date();
+  const NOW = Math.min(T1, now.getFullYear() + now.getMonth() / 12);
+  const pct = t => ((t - T0) / (T1 - T0) * 100).toFixed(2) + "%";
+  const COLORS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)"];
 
-<span class="c">-- AFTER : 조건식 우변 가공 + /*+ MATERIALIZE */</span>
-<span class="k">SELECT</span> ... <span class="k">WHERE</span> <span class="ok">idx_col</span> = <span class="ok">f⁻¹(:val)</span>
-<span class="c">| Id | Operation            | Logical Reads |  Elapsed |</span>
-<span class="c">|  0 |</span> SELECT STATEMENT     <span class="c">|               |          |</span>
-<span class="c">|  1 |</span>  <span class="ok">INDEX RANGE SCAN</span>    <span class="c">|</span>       <span class="ok">1,500</span>   <span class="c">|</span>   <span class="ok">0.04 s</span> <span class="c">|</span>  <span class="w">≈ 300×</span></pre>
-</div>
-<div class="note">* 쿼리는 구조를 보여주는 예시이고, 수치는 실측값입니다.</div>`;
+  const projects = [...R.featured.map(p => ({ ...p, featured: true })), ...R.others];
+  projects.forEach((p, i) => { p.idx = i; p.col = COLORS[i % COLORS.length]; });
+  const tags = a => `<div class="tags">${a.map(x => `<span>${h(x)}</span>`).join("")}</div>`;
+  const bar = (s, e, c) => `<div class="bar ${e ? "" : "open"}" style="left:${pct(s)};width:calc(${pct(e || NOW)} - ${pct(s)});background:${c}"></div>`;
 
-  const app = document.getElementById("app");
-  app.innerHTML = `
-<header>
-  <span class="eyebrow">${R.role} · 3년차 · Java / Spring / Oracle</span>
-  <h1>${R.name}<span class="cursor"></span></h1>
-  <p class="headline">${R.headline.replace("실행계획으로 성능을 바꾸는", "<em>실행계획으로 성능을 바꾸는</em>")}</p>
-  <p class="intro">${R.intro.join(" ")}</p>
-  <div class="links">
-    ${R.contacts.map(c => `<a href="${c.href}" data-print="${h(c.value)}">${c.label}</a>`).join("")}
-    <button class="btn primary no-print" type="button" onclick="window.print()">PDF 저장</button>
+  // PDF의 섹션 제목 그대로
+  const SECTIONS = [
+    ["competencies", "Core Competencies"],
+    ["stack", "Tech Stack"],
+    ["experience", "Work Experience"],
+    ["side", "Side Projects"],
+    ["education", "Education & Certifications"]
+  ];
+  const label = id => `<div class="sec-label">${SECTIONS.find(s => s[0] === id)[1]}</div>`;
+
+  // ---------- 성과 카드 (펼침/접기) ----------
+  const itemCard = it => `
+    <details class="case" open>
+      <summary><span class="t">${h(it.title)}</span></summary>
+      <div class="body">
+        <ul>${it.details.map(d => `<li>${codeify(d)}</li>`).join("")}
+          ${it.link ? `<li>${it.link.label}: <a href="${it.link.href}">${h(decodeURI(it.link.href))}</a></li>` : ""}</ul>
+      </div>
+    </details>`;
+
+  const projBlock = p => `
+    <article class="proj" id="p${p.idx}" style="--col:${p.col}">
+      <header>
+        <div class="when">${p.period}</div>
+        <h3>${p.name}</h3>
+        ${p.summary ? `<div class="sum">${p.summary}</div>` : ""}
+        ${p.link ? `<div class="sum"><a href="${p.link.href}">${p.link.label}</a></div>` : ""}
+        ${p.role ? `<div class="kv"><b>역할</b>${p.role}</div>` : ""}
+        <div class="kv"><b>Stack</b>${tags(p.stack)}</div>
+      </header>
+      ${p.items
+        ? `<div class="cases">${p.items.map(itemCard).join("")}</div>`
+        : `<ul class="plain">${p.details.map(d => `<li>${codeify(d)}</li>`).join("")}</ul>`}
+    </article>`;
+
+  document.getElementById("app").innerHTML = `
+<aside>
+  <div>
+    <h1>${R.name}</h1>
+    <div class="role">${R.role}</div>
+    <p class="headline">${R.headline}</p>
+    <nav class="toc">${SECTIONS.map(([id, t]) => `<a href="#${id}" data-id="${id}">${t}</a>`).join("")}</nav>
   </div>
-</header>
-
-${terminal}
-
-<h2>SELECT * FROM case_studies;</h2>
-<p class="h2sub">문제 → 한 일 → 결과 순서로 정리했습니다. ${R.company.name} ${R.company.title} · ${R.company.period}<br>${R.company.desc}</p>
-<nav class="toc">${cases.map((c, i) => `<a href="#case-${i + 1}">${h(c.title.split(" — ")[0].replace(/\s*\(.*\)$/, ""))}<span>${shortName(c.proj.name)}</span></a>`).join("")}</nav>
-${cases.map((c, i) => `
-<article class="case" id="case-${i + 1}">
-  <div class="hd"><h3>${h(c.title)}</h3><span class="ctx">★ ${c.proj.name} · ${c.proj.period}</span></div>
-  <div class="par">
-    <div class="P"><div class="t">PROBLEM</div><p>${h(c.problem)}</p></div>
-    <div class="A"><div class="t">ACTION</div>${c.details.map(d => `<p>${codeify(d)}</p>`).join("")}</div>
-    <div class="Rz"><div class="t">RESULT</div><div class="big">${h(c.result)}</div>${c.link ? `<a href="${c.link.href}">실측 정리 글 ↗</a>` : ""}</div>
+  <div class="contacts">
+    ${R.contacts.map(c => `<a href="${c.href}" data-print="${h(c.value)}">${c.label} ↗</a>`).join("")}
+    <button class="btn" type="button" onclick="window.print()">PDF 저장</button>
   </div>
-  <div class="stack">${h(c.proj.role)} · ${stackLine(c.proj.stack)}</div>
-</article>`).join("")}
+</aside>
 
-<h2>EXPLAIN PLAN FOR other_projects;</h2>
-<p class="h2sub">그 외 수행 프로젝트</p>
-${R.others.map(p => `
-<div class="node">
-  <h3>${p.name}</h3>
-  <div class="meta">${p.period} · ${p.summary}${p.link ? ` · <a href="${p.link.href}">${p.link.label}</a>` : ""}</div>
-  <div class="stack">${stackLine(p.stack)}</div>
-  <ul>${p.details.map(d => `<li>${codeify(d)}</li>`).join("")}</ul>
-</div>`).join("")}
+<main>
+  <div class="intro">${R.intro.map(p => `<p>${p}</p>`).join("")}</div>
 
-<h2>SELECT * FROM side_projects;</h2>
-<p class="h2sub">직접 만들어 실무에 쓰는 도구와 개인 프로젝트</p>
-${R.side.map(s => `
-<div class="node side">
-  <h3><a href="${s.href}">${s.name} ↗</a> — ${s.tagline}</h3>
-  <div class="meta">${s.href.replace("https://", "")}</div>
-  <div class="stack">${stackLine(s.stack)}</div>
-  <ul>${s.details.map(d => `<li>${h(d)}</li>`).join("")}</ul>
-</div>`).join("")}
+  <section id="competencies">${label("competencies")}
+    ${R.competencies.map(c => `<div class="comp"><h4>${c.title}</h4><p>${codeify(c.desc)}</p></div>`).join("")}
+  </section>
 
-<h2>SELECT * FROM competencies;</h2>
-<table class="plan"><thead><tr><th>#</th><th>competency</th><th>evidence</th></tr></thead><tbody>
-${R.competencies.map((c, i) => `<tr><td class="n">${i + 1}</td><td class="nowrap">${c.title}</td><td>${codeify(c.desc)}</td></tr>`).join("")}
-</tbody></table>
+  <section id="stack">${label("stack")}
+    ${R.stack.map(s => `<div class="stackrow"><b>${s.cat}</b>${tags(s.items)}</div>`).join("")}
+  </section>
 
-<h2>SELECT * FROM tech_stack;</h2>
-<table class="plan"><thead><tr><th>#</th><th>category</th><th>items</th></tr></thead><tbody>
-${R.stack.map((s, i) => `<tr><td class="n">${i + 1}</td><td class="nowrap">${s.cat}</td><td>${s.items.map(h).join(" · ")}</td></tr>`).join("")}
-</tbody></table>
+  <section id="experience">${label("experience")}
+    <div class="company">
+      <h3>${R.company.name}</h3>
+      <div class="when">${R.company.title} | ${R.company.period}</div>
+      <p>${R.company.desc}</p>
+    </div>
+    <div class="gantt" aria-hidden="true"><div class="g-inner">
+      <div class="g-axis"><div></div><div class="g-years">${[2024, 2025, 2026].map(y => `<span style="left:${pct(y)}">${y}</span>`).join("")}</div></div>
+      ${projects.map(p => `
+      <div class="g-row" data-i="${p.idx}" title="${h(p.name)} · ${p.period}">
+        <div class="n">${p.featured ? "<b>★</b> " : ""}${p.name}</div>
+        <div class="g-track">${[2024, 2025, 2026].map(y => `<div class="yl" style="left:${pct(y)}"></div>`).join("")}${bar(p.start, p.end, p.col)}${p.start2 ? bar(p.start2, null, p.col) : ""}</div>
+      </div>`).join("")}
+      <div class="now" style="left:calc(var(--gl) + (100% - var(--gl)) * ${((NOW - T0) / (T1 - T0)).toFixed(4)})"></div>
+    </div></div>
 
-<h2>SELECT * FROM education UNION ALL SELECT * FROM certs;</h2>
-<table class="plan"><thead><tr><th>#</th><th>name</th><th>detail</th><th>period</th></tr></thead><tbody>
-${[...R.education.map(e => [e.name, e.detail, e.period]), ...R.certs.map(c => [c.name, c.org, c.period])]
-  .map((r, i) => `<tr><td class="n">${i + 1}</td><td class="nowrap">${r[0]}</td><td>${r[1]}</td><td class="nowrap">${r[2]}</td></tr>`).join("")}
-</tbody></table>
-<div class="rows">${R.education.length + R.certs.length} rows selected.</div>
+    <h3 class="sub">★ 대표 프로젝트</h3>
+    <div class="tl">${projects.filter(p => p.featured).map(projBlock).join("")}</div>
+    <h3 class="sub">그 외 수행 프로젝트</h3>
+    <div class="tl">${projects.filter(p => !p.featured).map(projBlock).join("")}</div>
+  </section>
 
-<footer><span>© ${new Date().getFullYear()} ${R.name}</span><span>Last updated 2026.12 · <a href="https://github.com/JSeungHyun/resume">source</a></span></footer>`;
+  <section id="side">${label("side")}
+    ${R.side.map(s => `
+    <div class="card">
+      <h3>${s.name} — ${s.tagline}</h3>
+      <div class="kv"><b>GitHub</b><a href="${s.href}">${s.href}</a></div>
+      <div class="kv"><b>Stack</b>${tags(s.stack)}</div>
+      <ul>${s.details.map(d => `<li>${codeify(d)}</li>`).join("")}</ul>
+    </div>`).join("")}
+  </section>
 
-  // 목차 클릭 시 해당 카드 잠깐 강조
-  document.querySelectorAll(".toc a").forEach(a => a.addEventListener("click", () => {
-    const el = document.querySelector(a.getAttribute("href"));
-    if (!el) return;
+  <section id="education">${label("education")}
+    ${R.education.map(e => `<div class="edu"><b>${e.name}</b> ${e.text}</div>`).join("")}
+  </section>
+</main>`;
+
+  // ---------- 간트 막대 → 프로젝트로 이동 ----------
+  document.querySelectorAll(".g-row").forEach(row => row.addEventListener("click", () => {
+    const el = document.getElementById("p" + row.dataset.i);
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
     el.classList.add("flash");
     setTimeout(() => el.classList.remove("flash"), 1400);
   }));
+
+  // ---------- 스크롤 위치에 따라 사이드바 메뉴 강조 ----------
+  const links = document.querySelectorAll("nav.toc a");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle("on", l.dataset.id === e.target.id));
+  }), { rootMargin: "-35% 0px -60% 0px" });
+  document.querySelectorAll("main section").forEach(s => io.observe(s));
+
+  // ---------- 인쇄할 때는 접힌 카드 전부 펼치기 ----------
+  let closed = [];
+  window.addEventListener("beforeprint", () => {
+    closed = [...document.querySelectorAll("details.case:not([open])")];
+    closed.forEach(d => d.open = true);
+  });
+  window.addEventListener("afterprint", () => closed.forEach(d => d.open = false));
 })();
