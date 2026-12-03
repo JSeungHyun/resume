@@ -40,11 +40,8 @@
 
   document.getElementById("app").innerHTML = `
   <header class="top">
-    <div>
-      <h1>${R.name} <span>${R.role}</span></h1>
-      <ul class="contact">${R.contacts.map(c => `<li><b>${c.label}</b><a href="${c.href}">${h(c.value)}</a></li>`).join("")}</ul>
-    </div>
-    <a class="pdf-btn" href="resume.pdf" download="정승현_백엔드개발자.pdf">PDF 다운로드</a>
+    <h1>${R.name} <span>${R.role}</span></h1>
+    <ul class="contact">${R.contacts.map(c => `<li><b>${c.label}</b><a href="${c.href}">${h(c.value)}</a></li>`).join("")}</ul>
   </header>
 
   <div class="lead">

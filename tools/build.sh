@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# resume.pdf · og-image.png · apple-touch-icon.png 을 다시 만든다. (크롬/엣지 헤드리스 사용, 인터넷 필요 — 웹폰트)
-# 사용: bash tools/build.sh        ← data.js나 스타일을 고친 뒤 커밋 전에 실행
+# og-image.png · apple-touch-icon.png 을 다시 만들고, resume.pdf 를 로컬에 뽑는다. (크롬/엣지 헤드리스 사용, 인터넷 필요 — 웹폰트)
+# resume.pdf 는 .gitignore 대상이라 저장소·사이트에는 올라가지 않는다.
+# 사용: bash tools/build.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

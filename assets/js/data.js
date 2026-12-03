@@ -1,6 +1,5 @@
 // 이력서 내용은 이 파일 하나에만 둔다. 문구는 PDF 이력서 원문 그대로 — 화면용으로 새 문장을 만들지 않는다.
 // 화면은 assets/js/main.js가 이 데이터를 읽어 그린다.
-// 고친 뒤에는 `bash tools/build.sh`로 resume.pdf를 다시 만든다.
 // 전화번호는 공개 페이지에 넣지 않았다.
 window.RESUME = {
   name: "정승현",
