@@ -166,7 +166,7 @@ window.PROJECTS = {
     facts: [
       ["기간", "2023.09 ~ 2024.09 · 2026.06 ~ 진행 중 (재합류 후 운영 담당)"],
       ["서비스", "https://www.i-apa.net"],
-      ["스택", "Java 17 · Spring Boot · Oracle · Docker · Nginx"]
+      ["스택", "Java 17 · Spring Boot · 전자정부프레임워크 · Oracle · Docker · Nginx"]
     ],
     cases: [
       {

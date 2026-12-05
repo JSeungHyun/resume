@@ -173,7 +173,7 @@ window.RESUME = {
       period: "2023.09 ~ 2024.09 · 2026.06 ~ 진행 중 (재합류 후 운영 담당)",
       summary: "소아 응급 선별 서비스",
       link: "https://www.i-apa.net",
-      stack: ["Java 17", "Spring Boot", "Oracle", "Docker", "Nginx"],
+      stack: ["Java 17", "Spring Boot", "전자정부프레임워크", "Oracle", "Docker", "Nginx"],
       details: [
         "위경도 좌표 기반 반경 3km 의료기관 검색 쿼리 작성(카카오 API로 시/군구 동적 반영), 병·의원/약국 공공 데이터 약 10만 건을 서비스 스키마에 맞게 정제·적재, 다국어 처리 표준화",
         "재합류 후 Docker + Nginx 기반 서버 이관을 팀과 함께 수행, 수도권에 한정돼 있던 병원·약국 데이터를 전국으로 넓힐 때 DB 적재 담당"
