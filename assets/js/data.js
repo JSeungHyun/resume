@@ -27,7 +27,7 @@ window.RESUME = {
     },
     {
       title: "LLM 애플리케이션 개발",
-      desc: "사내 AI 제품에 LLM을 연동해 상품 페이지를 크롤링·추출하는 기능을 개발, 추론 전용 서버를 MSA로 분리하고 LangChain 추상화 레이어로 모델 교체에 대비 (AI HUB)"
+      desc: "사내 AI 제품에 LLM을 연동해 상품 페이지를 크롤링·추출하는 기능을 개발, 추론 전용 서버를 MSA로 분리하고 LangChain 추상화 레이어로 모델 교체에 대비 (GEO 스튜디오)"
     }
   ],
 
@@ -37,6 +37,16 @@ window.RESUME = {
     { cat: "DB·인프라", items: ["Oracle", "PostgreSQL", "Redis", "Docker", "Nginx", "Jenkins", "Git", "AWS(EC2/S3)"] },
     { cat: "AI·기타", items: ["Python/FastAPI", "LangChain", "Azure OpenAI", "Node.js", "React/Next.js", "Claude Code (AI 보조 개발)"] }
   ],
+
+  // 메인 화면 맨 위 강조 수치 (화면 전용, 인쇄에는 안 나옴). 숫자는 이력서 본문에 있는 값만 쓴다.
+  highlight: {
+    caption: "아모레퍼시픽 내부통제시스템 · 쿼리 튜닝",
+    detail: "rms",
+    rows: [
+      { label: "수행 시간", bars: [{ k: "전", v: "12.5s", w: 100 }, { k: "후", v: "0.04s", w: 0.32, hi: true }] },
+      { label: "Logical Reads", bars: [{ k: "전", v: "1,500,000", w: 100 }, { k: "후", v: "1,500", w: 0.1, hi: true }] }
+    ]
+  },
 
   // Work Experience
   company: {
@@ -50,6 +60,7 @@ window.RESUME = {
   featured: [
     {
       name: "아모레퍼시픽 내부통제시스템",
+      detail: "rms",
       period: "2025.09 ~ 진행 중",
       summary: "해외법인 포함 전 임직원 대상 내부통제·소명 관리",
       role: "Java 백엔드 담당 및 다국어 고도화",
@@ -106,18 +117,13 @@ window.RESUME = {
       ]
     },
     {
-      name: "아모레퍼시픽 AI HUB",
-      period: "2025.07 ~ 2026.08",
-      summary: "사내 AI 프롬프트 허브 & 콘텐츠 생성 시스템",
-      role: "Java 백엔드 개발 및 운영, LLM 연동",
-      stack: ["Java 21", "Spring Boot", "JPA", "QueryDSL", "PostgreSQL", "Python/FastAPI", "LangChain", "Azure OpenAI", "Redis", "React"],
+      name: "아모레퍼시픽 GEO 스튜디오",
+      detail: "geo",
+      period: "2026.01 ~ 2026.06",
+      summary: "AI 검색 최적화용 상품 구조화 데이터·FAQ 생성",
+      role: "Maker 백엔드·AI 로직 개발",
+      stack: ["Python/FastAPI", "LangChain", "Azure OpenAI", "Java 21", "Spring Boot", "React"],
       items: [
-        {
-          title: "화면 구성 DB화 및 컴포넌트 관리 API 개발",
-          details: [
-            "하드코딩돼 있던 배너·키비주얼·프롬프트 영역을 DB 기반 설정으로 구현해, 코드 수정·배포 없이 관리자 페이지에서 레이아웃을 바꿀 수 있게 전환 + 노출 제어 CRUD API 개발"
-          ]
-        },
         {
           title: "LLM 추론 서버를 MSA로 분리 + 비동기 오케스트레이션",
           details: [
@@ -128,6 +134,21 @@ window.RESUME = {
           title: "LLM 출력 검증 설계",
           details: [
             "LLM 응답을 바로 확정하지 않고 사용자 검수 단계를 둬 검증되지 않은 출력이 반영되지 않도록 설계. 채택 모델이 미확정인 상황이라 기본 GPT SDK 대신 LangChain 추상화 레이어 도입을 제안"
+          ]
+        }
+      ]
+    },
+    {
+      name: "아모레퍼시픽 AI HUB",
+      period: "2025.07 ~ 2026.08",
+      summary: "사내 AI 프롬프트 허브 & 콘텐츠 생성 시스템",
+      role: "Java 백엔드 개발 및 운영",
+      stack: ["Java 21", "Spring Boot", "JPA", "QueryDSL", "PostgreSQL", "Redis", "React"],
+      items: [
+        {
+          title: "화면 구성 DB화 및 컴포넌트 관리 API 개발",
+          details: [
+            "하드코딩돼 있던 배너·키비주얼·프롬프트 영역을 DB 기반 설정으로 구현해, 코드 수정·배포 없이 관리자 페이지에서 레이아웃을 바꿀 수 있게 전환 + 노출 제어 CRUD API 개발"
           ]
         }
       ]
@@ -148,6 +169,7 @@ window.RESUME = {
     },
     {
       name: "서울대학교병원 아이아파 개발·운영",
+      detail: "pdem",
       period: "2023.09 ~ 2024.09 · 2026.06 ~ 진행 중 (재합류 후 운영 담당)",
       summary: "소아 응급 선별 서비스",
       link: "https://www.i-apa.net",
@@ -169,7 +191,7 @@ window.RESUME = {
     },
     {
       name: "크래프톤 견적 사이트",
-      period: "2026.04 ~ 2026.05",
+      period: "2026.02 ~ 2026.04",
       stack: ["Next.js"],
       details: [
         "견적 의뢰·요금 산정·관리자 상태 관리·이메일 회신 기능을 설계부터 CRUD까지 단독 구현"
@@ -181,6 +203,7 @@ window.RESUME = {
   side: [
     {
       name: "harness-kit",
+      detail: "harness",
       tagline: "LLM 보조 개발을 위한 검증·추적 하네스",
       href: "https://github.com/JSeungHyun/harness-kit",
       stack: ["Node.js (외부 의존성 0)", "Claude Code 플러그인·룰 레이어"],

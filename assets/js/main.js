@@ -1,15 +1,18 @@
-// 화면 렌더링. 내용은 assets/js/data.js만 고치면 된다.
-// 원칙: 화면에 보이는 이력서 문구는 전부 data.js에서 온다. 여기서는 PDF 이력서에 있던 제목·라벨만 쓴다.
+// 메인 화면 렌더링. 내용은 assets/js/data.js만 고치면 된다.
+// 원칙: 화면에 보이는 이력서 문구는 전부 data.js에서 온다. 여기서는 이력서에 있던 제목·라벨과 화면 조작용 단어만 쓴다.
+// 화면에서는 대표 프로젝트의 불릿을 접어 두고, 인쇄(PDF)에서는 전부 펼쳐진 문서로 나온다.
 (function () {
   const R = window.RESUME;
-
+  const SITE = "https://jseunghyun.github.io/resume/";
   const tags = a => `<ul class="tags">${a.map(x => `<li>${h(x)}</li>`).join("")}</ul>`;
   const bullets = a => `<ul class="bullets">${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
   const link = u => `<a href="${u}">${h(u)}</a>`;
+  const detail = id => id
+    ? `<a class="detail" href="project.html?p=${id}"><span class="on-screen">상세 보기 →</span><span class="on-print">상세: ${SITE}project.html?p=${id}</span></a>`
+    : "";
 
-  // 회사 프로젝트: items가 있으면 번호 붙은 성과 목록, 없으면 일반 목록
   const project = p => `
-  <article class="proj">
+  <article class="proj${p.items ? " fold" : ""}">
     <header>
       <h4>${p.name}${p.summary ? `<span class="sub">${p.summary}</span>` : ""}</h4>
       <div class="meta">
@@ -26,6 +29,10 @@
         ${bullets([...it.details.map(codeify), ...(it.link ? [`${it.link.label}: ${link(it.link.href)}`] : [])])}
       </li>`).join("")}</ol>`
       : `<div class="body">${bullets(p.details.map(codeify))}</div>`}
+    ${p.items || p.detail ? `<footer class="actions">
+      ${p.items ? `<button class="more" type="button" aria-expanded="false">내용 펼치기</button>` : ""}
+      ${detail(p.detail)}
+    </footer>` : ""}
   </article>`;
 
   const sideProject = s => `
@@ -36,12 +43,16 @@
       ${tags(s.stack)}
     </header>
     <div class="body">${bullets(s.details.map(codeify))}</div>
+    ${s.detail ? `<footer class="actions">${detail(s.detail)}</footer>` : ""}
   </article>`;
 
   document.getElementById("app").innerHTML = `
   <header class="top">
-    <h1>${R.name} <span>${R.role}</span></h1>
-    <ul class="contact">${R.contacts.map(c => `<li><b>${c.label}</b><a href="${c.href}">${h(c.value)}</a></li>`).join("")}</ul>
+    <div>
+      <h1>${R.name} <span>${R.role}</span></h1>
+      <ul class="contact">${R.contacts.map(c => `<li><b>${c.label}</b><a href="${c.href}">${h(c.value)}</a></li>`).join("")}</ul>
+    </div>
+    ${themeButtonHTML()}
   </header>
 
   <div class="lead">
@@ -49,18 +60,18 @@
     ${R.intro.map(p => `<p>${p}</p>`).join("")}
   </div>
 
-  <section>
-    <h2>Core Competencies</h2>
-    <dl class="kv">${R.competencies.map(c => `<div><dt>${c.title}</dt><dd>${codeify(c.desc)}</dd></div>`).join("")}</dl>
-  </section>
+  <aside class="highlight">
+    ${metricHTML({ title: R.highlight.caption, rows: R.highlight.rows })}
+    ${detail(R.highlight.detail)}
+  </aside>
 
-  <section>
-    <h2>Tech Stack</h2>
-    <dl class="kv">${R.stack.map(s => `<div><dt>${s.cat}</dt><dd>${s.items.map(h).join(" · ")}</dd></div>`).join("")}</dl>
-  </section>
+  <section><h2>Core Competencies</h2>
+    <dl class="kv">${R.competencies.map(c => `<div><dt>${c.title}</dt><dd>${codeify(c.desc)}</dd></div>`).join("")}</dl></section>
 
-  <section>
-    <h2>Work Experience</h2>
+  <section><h2>Tech Stack</h2>
+    <dl class="kv">${R.stack.map(s => `<div><dt>${s.cat}</dt><dd>${s.items.map(h).join(" · ")}</dd></div>`).join("")}</dl></section>
+
+  <section><h2>Work Experience</h2>
     <div class="company">
       <h3>${R.company.name}<span class="sub">${R.company.title}</span></h3>
       <div class="meta"><span class="period">${R.company.period}</span></div>
@@ -72,13 +83,16 @@
     ${R.others.map(project).join("")}
   </section>
 
-  <section>
-    <h2>Side Projects</h2>
-    ${R.side.map(sideProject).join("")}
-  </section>
+  <section><h2>Side Projects</h2>${R.side.map(sideProject).join("")}</section>
 
-  <section>
-    <h2>Education &amp; Certifications</h2>
-    <ul class="edu">${R.education.map(e => `<li><b>${e.name}</b> ${e.text}</li>`).join("")}</ul>
-  </section>`;
+  <section><h2>Education &amp; Certifications</h2>
+    <ul class="edu">${R.education.map(e => `<li><b>${e.name}</b> ${e.text}</li>`).join("")}</ul></section>`;
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".more");
+    if (!b) return;
+    const open = b.closest(".proj").classList.toggle("open");
+    b.setAttribute("aria-expanded", open);
+    b.textContent = open ? "내용 접기" : "내용 펼치기";
+  });
 })();
