@@ -4,11 +4,13 @@
 (function () {
   const R = window.RESUME;
   const SITE = "https://jseunghyun.github.io/resume/";
+  // PDF로 뽑을 때(?pdf=1)는 다른 PC에서도 열리도록 링크를 공개 주소로 쓴다.
+  const BASE = new URLSearchParams(location.search).has("pdf") ? SITE : "";
   const tags = a => `<ul class="tags">${a.map(x => `<li>${h(x)}</li>`).join("")}</ul>`;
   const bullets = a => `<ul class="bullets">${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
   const link = u => `<a href="${u}">${h(u)}</a>`;
   const detail = id => id
-    ? `<a class="detail" href="project.html?p=${id}"><span class="on-screen">상세 보기 →</span><span class="on-print">상세: ${SITE}project.html?p=${id}</span></a>`
+    ? `<a class="detail" href="${BASE}project.html?p=${id}"><span class="on-screen">상세 보기 →</span><span class="on-print">상세: ${SITE}project.html?p=${id}</span></a>`
     : "";
 
   const project = p => `

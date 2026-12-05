@@ -21,8 +21,8 @@ ROOT="$(pwd -W 2>/dev/null || pwd)"   # Git Bash에서는 C:/... 형식
 URL="file:///${ROOT#/}"
 shot() { "$CHROME" --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=9000 "$@" >/dev/null 2>&1; }
 
-shot --no-pdf-header-footer --print-to-pdf="$ROOT/resume.pdf" "$URL/index.html"
-shot --no-pdf-header-footer --print-to-pdf="$ROOT/portfolio.pdf" "$URL/project.html?p=all"
+shot --no-pdf-header-footer --print-to-pdf="$ROOT/resume.pdf" "$URL/index.html?pdf=1"
+shot --no-pdf-header-footer --print-to-pdf="$ROOT/portfolio.pdf" "$URL/project.html?p=all&pdf=1"
 shot --window-size=1200,630 --screenshot="$ROOT/og-image.png" "$URL/tools/og-template.html"
 shot --window-size=180,180 --screenshot="$ROOT/apple-touch-icon.png" "$URL/tools/apple-touch-icon.html"
 

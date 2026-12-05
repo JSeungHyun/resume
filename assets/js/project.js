@@ -3,6 +3,8 @@
 (function () {
   const P = window.PROJECTS, ORDER = window.PROJECT_ORDER;
   const id = new URLSearchParams(location.search).get("p") || "";
+  // PDF로 뽑을 때(?pdf=1)는 다른 PC에서도 열리도록 링크를 공개 주소로 쓴다.
+  const BASE = new URLSearchParams(location.search).has("pdf") ? "https://jseunghyun.github.io/resume/" : "";
   const lines = a => a.map(x => `<span class="ln">${h(x)}</span>`).join("");
   const url = v => /^https?:\/\//.test(v) ? `<a href="${v}">${h(v)}</a>` : h(v);
 
@@ -28,14 +30,14 @@
   const cur = ORDER.indexOf(id);
   const nav = list.length === 1 ? `
   <nav class="pager">
-    ${cur > 0 ? `<a href="project.html?p=${ORDER[cur - 1]}">← ${h(P[ORDER[cur - 1]].name)}</a>` : "<span></span>"}
-    ${cur < ORDER.length - 1 ? `<a href="project.html?p=${ORDER[cur + 1]}">${h(P[ORDER[cur + 1]].name)} →</a>` : "<span></span>"}
+    ${cur > 0 ? `<a href="${BASE}project.html?p=${ORDER[cur - 1]}">← ${h(P[ORDER[cur - 1]].name)}</a>` : "<span></span>"}
+    ${cur < ORDER.length - 1 ? `<a href="${BASE}project.html?p=${ORDER[cur + 1]}">${h(P[ORDER[cur + 1]].name)} →</a>` : "<span></span>"}
   </nav>` : "";
 
   if (list.length === 1) document.title = `${P[id].name} | 정승현`;
   document.getElementById("app").innerHTML = `
   <header class="top d-top">
-    <a class="back" href="./">← 정승현 <span>백엔드 개발자</span></a>
+    <a class="back" href="${BASE || "./"}">← 정승현 <span>백엔드 개발자</span></a>
     ${themeButtonHTML()}
   </header>
   ${list.length ? list.map(k => page(P[k])).join("") : `<p class="one-line">프로젝트를 찾지 못했습니다.</p>`}
