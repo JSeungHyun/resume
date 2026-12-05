@@ -52,6 +52,7 @@
   <header class="top">
     <div>
       <h1>${R.name} <span>${R.role}</span></h1>
+      <ul class="contact profile">${R.profile.map(c => `<li><b>${c.label}</b>${h(c.value)}</li>`).join("")}</ul>
       <ul class="contact">${R.contacts.map(c => `<li><b>${c.label}</b><a href="${c.href}">${h(c.value)}</a></li>`).join("")}</ul>
     </div>
     ${themeButtonHTML()}

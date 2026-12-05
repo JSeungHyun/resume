@@ -10,6 +10,12 @@ window.RESUME = {
     "실행계획을 분석해 12.5초 조회를 0.04초로 줄였고, 개선 근거를 문서로 만들어 운영 반영까지 이끌었습니다.",
     "기술 도입 역시 혼자 결정하지 않고 사전 검증한 결과를 팀과 논의해 채택합니다."
   ],
+  // 이름 아래 한 줄 요약 (경력·자격). 자격증은 취득한 것만 적는다.
+  profile: [
+    { label: "경력", value: "위버로프트(주) · 2023.09 ~ 재직 중" },
+    { label: "자격", value: "정보처리기사" }
+  ],
+
   contacts: [
     { label: "Email", value: "net1645@gmail.com", href: "mailto:net1645@gmail.com" },
     { label: "GitHub", value: "https://github.com/JSeungHyun", href: "https://github.com/JSeungHyun" },

@@ -43,6 +43,8 @@ code { font-family: var(--mono); font-size: .84em; background: var(--accent-soft
 .contact { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: .2rem; font-size: .88rem; color: var(--sub); }
 .contact li + li { margin-left: .9rem; padding-left: .9rem; border-left: 1px solid var(--tag-line); }
 .contact li { line-height: 1.35; }
+.contact.profile { color: var(--text); }
+.contact.profile + .contact { margin-top: .3rem; }
 .contact b { font-weight: 600; margin-right: .4rem; }
 .contact a { color: var(--sub); text-decoration: none; }
 .contact a:hover { color: var(--accent); }
