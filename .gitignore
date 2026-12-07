@@ -1,6 +1,7 @@
 # PDF는 저장소·사이트에 올리지 않는다 (필요할 때 tools/build.sh로 로컬에서만 만든다)
 resume.pdf
 portfolio.pdf
+merged.pdf
 # 검토용 초안 (공개 저장소에 올리지 않는다)
 drafts/
 _workspace/

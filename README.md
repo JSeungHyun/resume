@@ -23,6 +23,7 @@ resume/
 ├─ og-image.png            # 링크 공유 미리보기 (1200x630)
 ├─ tools/
 │  ├─ build.sh             # og-image.png · apple-touch-icon.png 다시 만들기 + PDF 로컬 추출
+│  ├─ merge.py             # 두 PDF를 한 파일로 합치기 (책갈피 + 파일 안 이동 링크)
 │  ├─ og-template.html     # og-image 원본
 │  └─ apple-touch-icon.html
 └─ .nojekyll               # Jekyll 빌드 끄기
@@ -51,6 +52,7 @@ PDF는 사이트와 저장소에 올리지 않습니다. 필요할 때만 로컬
 
 ```bash
 bash tools/build.sh    # resume.pdf(이력서) + portfolio.pdf(프로젝트 상세) 생성 (.gitignore 대상, Chrome 또는 Edge 필요)
+py -3 tools/merge.py   # 두 PDF를 merged.pdf 한 파일로 합침 (pypdf 필요: py -3 -m pip install pypdf)
 ```
 
 여백·글자 크기·쪽 나눔은 `assets/css/style.css`의 `@media print` 블록에서 조정합니다.

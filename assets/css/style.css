@@ -220,10 +220,21 @@ ul.bullets li::marker { color: var(--bar); font-size: .85em; }
   .proj > header, .company, ol.ach > li, ul.bullets li, .kv > div, .edu li, .lead, .metric, .part, .facts { break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
   /* 상세 페이지 */
-  .detail-page { margin-top: 1.6rem; }
+  .detail-page { margin-top: 1rem; }
   .detail-page + .detail-page { margin-top: 0; break-before: page; padding-top: .2rem; }
   .d-title { font-size: 1.7rem; }
   .one-line { font-size: 1.1rem; }
-  .case { margin-top: 2rem; }
+  .case { margin-top: 1.3rem; }
+  /* 프로젝트 하나가 한두 쪽 안에 끝나도록 상세 쪽 간격을 줄인다 (몇 줄만 넘어가는 빈 쪽 방지) */
+  .detail-page .facts, .detail-page .flow, .detail-page .metric { margin-top: 1.1rem; }
+  .detail-page .facts > div { padding: .4rem 0; }
+  .detail-page .metric { padding: .9rem 1.2rem 1rem; }
+  .detail-page .metric figcaption { margin-bottom: .6rem; }
+  .detail-page .m-row + .m-row { margin-top: .65rem; padding-top: .65rem; }
+  .detail-page .m-bars { row-gap: .25rem; }
+  .part { padding-top: .6rem; }
+  .detail-page { line-height: 1.58; }
+  .detail-page .one-line { margin-top: .5rem; }
+  .case .metric, .ref { margin-top: .9rem; }
   .case h2 { font-size: 1.1rem; }
 }
