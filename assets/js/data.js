@@ -209,6 +209,18 @@ window.RESUME = {
   // Side Projects — 제목은 "name — tagline"으로 그려진다
   side: [
     {
+      name: "concurrency-lab",
+      tagline: "선착순 쿠폰 발급의 동시성 제어 방식 비교 실험",
+      href: "https://github.com/JSeungHyun/concurrency-lab",
+      stack: ["Java 21", "Spring Boot", "MySQL", "Redis", "RabbitMQ", "k6", "Docker"],
+      details: [
+        "같은 발급 API에 비관적·낙관적 락, 조건부 UPDATE, Redis Lua, 재고 분할, 메시지 큐 등 11가지 방식을 바꿔 가며 k6로 부하를 걸어 정합성과 처리량을 비교 (조건마다 3회 측정한 중앙값)",
+        "재고가 충분할 때 락 방식을 바꿔도 초당 약 80건을 넘지 못하는 원인이 COMMIT의 디스크 기록 대기(트랜잭션 시간의 약 89%)임을 확인. 재고를 여러 행으로 나누면 초당 약 280건, DB 기록을 메시지 큐로 넘기면 약 3,100건",
+        "응답은 성공인데 DB에 기록이 없는 경우를 컨테이너 강제 종료 실험으로 재현(성공 응답의 최대 약 7%). DB에 기록한 뒤 처리 완료를 알리도록 바꿔 12회 실험 모두 누락 0건"
+      ],
+      link: { label: "정리 글", href: "https://velog.io/@seung0_o/동시성-테스트-레디스-비관적-낙관적-LOCK-등-방법별-비교" }
+    },
+    {
       name: "harness-kit",
       detail: "harness",
       tagline: "LLM 보조 개발을 위한 검증·추적 하네스",
@@ -218,16 +230,6 @@ window.RESUME = {
         "LLM이 '테스트를 돌리지 않고 완료를 보고'하거나 '검증 없이 넘어간 가정이 쌓이는' 문제를 줄이려 직접 설계·구축한 도구 — 실무(APMS 운영 인수)에서 실제 사용",
         "**Evidence**: 실행 결과 XML의 testcase를 직접 카운트하는 결정적(deterministic) 테스트 검증 — LLM 판단에 기대지 않고 완료 보고 전 검증 게이트 통과를 강제",
         "**Graph**: 요구사항 용어와 코드 식별자를 양방향으로 연결해 변경 근거·이력을 추적하고 중복 조사를 제거"
-      ]
-    },
-    {
-      name: "ChatOps",
-      tagline: "다중 서버 환경 실시간 채팅 (동시성·분산)",
-      href: "https://github.com/JSeungHyun/Chatops",
-      stack: ["Java 17", "Spring Boot", "Redis", "RabbitMQ", "Docker", "Nginx"],
-      details: [
-        "서버를 2대 이상 띄웠을 때 웹소켓 세션이 인스턴스 간 공유되지 않는 문제를 Redis Pub/Sub 브로드캐스트로 해결",
-        "실시간 메시지 전송과 부가 작업(알림 발송·파일 저장 등)을 RabbitMQ로 분리해 비동기 처리"
       ]
     }
   ],

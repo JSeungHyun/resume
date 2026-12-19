@@ -44,7 +44,7 @@
       <div class="meta"><span><b>GitHub</b>${link(s.href)}</span></div>
       ${tags(s.stack)}
     </header>
-    <div class="body">${bullets(s.details.map(codeify))}</div>
+    <div class="body">${bullets([...s.details.map(codeify), ...(s.link ? [`${s.link.label}: ${link(s.link.href)}`] : [])])}</div>
     ${s.detail ? `<footer class="actions">${detail(s.detail)}</footer>` : ""}
   </article>`;
 
