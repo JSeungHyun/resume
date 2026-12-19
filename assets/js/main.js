@@ -40,7 +40,7 @@
   const sideProject = s => `
   <article class="proj">
     <header>
-      <h4>${s.name}<span class="sub">— ${s.tagline}</span></h4>
+      <h4>${s.name}<span class="sub">${s.tagline}</span></h4>
       <div class="meta"><span><b>GitHub</b>${link(s.href)}</span></div>
       ${tags(s.stack)}
     </header>

@@ -104,7 +104,7 @@ window.RESUME = {
           ]
         },
         {
-          title: "공통 팝업 리팩토링 — if-else 약 30개를 전략 객체 10개로 분리",
+          title: "공통 팝업 리팩토링: if-else 약 30개를 전략 객체 10개로 분리",
           details: [
             "팝업 타입을 추가할 때마다 요청 구성·서비스 호출·View 반환 세 곳을 모두 고쳐야 하던 구조를 Factory 분기 + 전략 객체 10개로 분리 → 신규 타입은 전략 클래스 1개 추가로 확장, 컨트롤러 단순화"
           ]
@@ -170,7 +170,7 @@ window.RESUME = {
       summary: "조직 평가·목표 수립 시스템",
       stack: ["Spring", "PostgreSQL", "MyBatis", "SAP 연동"],
       details: [
-        "전임자 퇴사로 인수인계와 문서가 충분치 않아 시스템 파악이 어려운 상태에서, 직접 만든 harness-kit의 Graph로 Git 이력과 업무 맥락을 요구사항–코드에 연결해 배경지식을 빠르게 복원하고 공백 없이 운영 인수",
+        "전임자 퇴사로 인수인계와 문서가 충분치 않아 시스템 파악이 어려운 상태에서, 직접 만든 harness-kit의 Graph로 Git 이력과 업무 맥락을 요구사항과 코드에 연결해 배경지식을 빠르게 복원하고 공백 없이 운영 인수",
         "목표 수립 검증 단계 분리·반려 플로우 설계·구현, 반복 데이터 업로드 자동화(Python + Selenium)"
       ]
     },
@@ -206,7 +206,7 @@ window.RESUME = {
     }
   ],
 
-  // Side Projects — 제목은 "name — tagline"으로 그려진다
+  // Side Projects: 제목은 name 옆에 tagline이 작은 글씨로 붙는다
   side: [
     {
       name: "concurrency-lab",
