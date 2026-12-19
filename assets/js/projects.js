@@ -116,12 +116,12 @@ window.PROJECTS = {
 
   harness: {
     name: "harness-kit",
-    sub: "LLM 보조 개발을 위한 검증·추적 하네스",
+    sub: "AI 코딩 도구의 작업을 검증하고 기록하는 도구",
     oneLine: "AI가 \"테스트 통과\"라고 말해도 믿지 않고 도구가 직접 세게 만들었습니다.",
     facts: [
       ["기간", "2026.10 ~ 진행 중"],
       ["역할", "설계·개발·측정 전부"],
-      ["스택", "Node.js (외부 의존성 0) · Claude Code 플러그인·룰 레이어"],
+      ["스택", "Node.js (외부 의존성 0) · Claude Code 훅·스킬"],
       ["저장소", "https://github.com/JSeungHyun/harness-kit"]
     ],
     metric: {
